@@ -4,7 +4,6 @@ import pickle
 import pandas as pd
 import requests
 
-##################################
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -20,7 +19,7 @@ vectors = cv.fit_transform(movies['tags']).toarray()
 similarity = cosine_similarity(vectors)
 
 
-# 🔥 yeh line ADD karo (yeh hi solution hai)
+
 @st.cache_resource
 def compute_similarity():
     cv = CountVectorizer(max_features=5000, stop_words='english')
@@ -30,8 +29,6 @@ def compute_similarity():
 
 similarity = compute_similarity()
 
-
-##################################
 
 def fetch_poster(movie_id):
     response = requests.get(
